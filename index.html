@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine ❤️</title>
+    <!-- 
+        INSTRUCTIONS FOR [YOUR_NAME]:
+        1. Search for all brackets like Rahobaa and replace them with your actual names/messages.
+        2. To add photos, replace the image URLs in the "Photos" section.
+        3. You can change colors in the :root section below.
+    -->
+    <style>
+        :root {
+            --primary-pink: #ff8fa3;
+            --deep-pink: #ff4d6d;
+            --soft-bg: #fff0f3;
+            --white: #ffffff;
+            --text-color: #590d22;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* --- Background Hearts --- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            user-select: none;
+        }
+
+        /* --- Layout Sections --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        section {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--deep-pink);
+            margin-bottom: 20px;
+        }
+
+        .hero-heart {
+            font-size: 5rem;
+            color: var(--deep-pink);
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        /* --- Message Section --- */
+        .message-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+            border: 1px solid rgba(255, 143, 163, 0.2);
+        }
+
+        .message-card p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Photo Section --- */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .photo-item {
+            background: #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            position: relative;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* دعم الفيديو داخل شبكة الذكريات */
+        .photo-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-pink);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* --- Interaction Section --- */
+        .interaction {
+            padding: 60px 20px;
+        }
+
+        .btn-container {
+            position: relative;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #yes-btn {
+            background-color: var(--deep-pink);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff0033;
+        }
+
+        #no-btn {
+            background-color: #ddd;
+            color: #666;
+            position: absolute;
+            left: calc(50% + 60px);
+            transition: all 0.2s ease; /* Add smooth movement */
+        }
+
+        /* --- Final Message --- */
+        #final-message {
+            display: none;
+            margin-top: 40px;
+            font-size: 1.5rem;
+            color: var(--deep-pink);
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 100px;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .message-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero visible">
+            <div class="hero-heart">❤️</div>
+            <h1>Hi, Rahobaa!</h1>
+            <p style="font-size: 1.5rem;">I have a little surprise for you...</p>
+        </section>
+
+        <!-- MESSAGE SECTION -->
+        <section id="message-section">
+            <div class="message-card">
+                <h2>
+                    Every time I think about the day we got engaged, I smile without even noticing.
+                </h2>
+                <p>
+                    I keep imagining our future together — our home, our silly arguments about what to watch, the trips we’ll take, and the life we’ll build side by side. 
+                    Being with you doesn’t just make me happy now… it makes me excited for everything that’s coming.
+                </p>
+                <p>
+                    Thank you for being so gentle with my heart and for making me feel safe, understood, and deeply loved. 
+                    I can’t wait to call you my wife one day. ❤️
+                </p>
+            </div>
+        </section>
+
+        <!-- PHOTO SECTION -->
+        <section id="photo-section">
+            <h2>Our Moments</h2>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <!-- Replace the 'src' with your actual image URL or path -->
+                    <img src="media/image-1.jpeg" alt="Memory 1">
+                    <!-- <div class="photo-placeholder">Photo 1<br>(Replace Me)</div> -->
+                </div>
+                <div class="photo-item">
+                    <img src="media/image-3.jpeg" alt="Memory 2">
+                    <!-- <div class="photo-placeholder">Photo 2<br>(Replace Me)</div> -->
+                </div>
+                <div class="photo-item">
+                    <!-- فيديو: غيّر المسار إذا كان اسم الملف مختلفاً -->
+                    <video src="media/video-1.mp4" controls autoplay loop muted playsinline preload="metadata">
+                        متصفحك لا يدعم تشغيل الفيديو.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTION SECTION -->
+        <section id="question-section">
+            <h2>But first, I have a question...</h2>
+            <br>
+            <h3>Will you be my Valentine?</h3>
+            <br>
+            <div class="btn-container">
+                <button id="yes-btn">YES! ❤️</button>
+                <button id="no-btn">No</button>
+            </div>
+            
+            <div id="final-message">
+                🎉 YAY! I'm the luckiest person in the world! 🎉
+                <br><br>
+                I love you so much, Rahobaa!
+                <br>
+                Forever yours, Mahmoud
+            </div>
+        </section>
+
+        <footer>
+            Made with ❤️ for Rahobaa
+        </footer>
+    </div>
+
+    <script>
+        // 1. Create floating hearts background
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            
+            // Randomly use different heart-like icons
+            const icons = ['❤️', '💖', '💗', '💕', '🌸'];
+            heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            container.appendChild(heart);
+            
+            // Remove heart after animation
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Start creating hearts
+        setInterval(createHeart, 300);
+
+        // 2. Scroll Animation (Reveal sections as you scroll)
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 3. Playful "No" Button Behavior
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+
+        noBtn.addEventListener('mouseover', () => {
+            const container = document.querySelector('.btn-container');
+            const padding = 8;
+            const maxX = Math.max(0, container.clientWidth - noBtn.offsetWidth - padding * 2);
+            const maxY = Math.max(0, container.clientHeight - noBtn.offsetHeight - padding * 2);
+            const x = Math.random() * maxX + padding;
+            const y = Math.random() * maxY + padding;
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.zIndex = '9999';
+        });
+
+        // 4. "Yes" Button Logic
+        yesBtn.addEventListener('click', () => {
+            // Hide the question buttons
+            document.querySelector('.btn-container').style.display = 'none';
+            
+            // Show the final message
+            const finalMsg = document.getElementById('final-message');
+            finalMsg.style.display = 'block';
+            
+            // Trigger extra heart burst
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+            
+            // Scroll to bottom to see message
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
